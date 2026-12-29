@@ -9,7 +9,7 @@
     {
       "media_type": "application/json",
       "path": "metadata/catalog.json",
-      "sha256": "sha256:c9c540a49ef5945b62a035b285fc992987227b5bf371f1a8d3908f9608ddc8ef"
+      "sha256": "sha256:d277d1edbf8d6db960883feabf09b7ce3f397f59304d72612440216d81d0a2a2"
     },
     {
       "media_type": "application/json",
@@ -24,7 +24,7 @@
     {
       "media_type": "application/ld+json",
       "path": "metadata/dcat.jsonld",
-      "sha256": "sha256:0c1dbff692facf94d31ccf304f4b727766090611bc3d1af9a01bfb348fea586b"
+      "sha256": "sha256:5ecc522f1711b1fda9c8ef4a64d50041d74e84fc6a72567309029f96a5c9c930"
     },
     {
       "media_type": "application/json",
@@ -89,7 +89,7 @@
     {
       "media_type": "application/yaml",
       "path": "metadata/metadata.yaml",
-      "sha256": "sha256:f3842a3527c81a513a23587591f21d767edd7147f01ddcc9f1332152ce7cb783"
+      "sha256": "sha256:a95d41ee273e462e4af999316915a5cb1b4c5f500b0d76a058b84e1621768d50"
     },
     {
       "media_type": "application/json",

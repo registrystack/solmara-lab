@@ -32,6 +32,7 @@ class AuthorityMetadataContractTests(unittest.TestCase):
         )
         for service in authority_services:
             with self.subTest(service=service["id"]):
+                self.assertIn("Registry Evidence", service["title"]["en"])
                 self.assertTrue(service["iri"].endswith("/v1/evidence"))
                 self.assertEqual(service["endpoint_url"], service["iri"])
                 self.assertTrue(

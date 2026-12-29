@@ -14,14 +14,14 @@
 
 <svelte:head>
   <title>Anatomy · Solmara Lab</title>
-  <meta name="description" content="What an institution actually runs: source-owned Records APIs, authority Evidence gateways and Mint, application evidence collection, and the config linked in the repo." />
+  <meta name="description" content="See how six authorities run Registry Evidence, use Mint and share signed answers with programme applications. Explore each service’s configuration." />
 </svelte:head>
 
 <main class="reference-surface reference-page">
   <ReferenceHero
     eyebrow="System anatomy"
     title="See where every trust boundary runs"
-    description="Trace the deployed topology from source-owned registries and Records APIs through six authority Evidence gateways to the applications that collect bounded signed values. Every card links back to the configuration that creates it."
+    description="Follow a request from a programme application to the authority that answers it. Each authority runs its own Registry Evidence service. Open a card to see its configuration."
     active="anatomy"
     {facts}
   />

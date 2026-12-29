@@ -11,10 +11,11 @@ The reset has two evidence cadences:
 - CRA civil links and death status, MoSD enrolment, SIPF pension and survivor
   cases, and NAgDI agriculture requirements use named Relay V2 exact lookups.
 
-Six Evidence gateways have distinct providers, issuers, signing keys, JWKS, audit
-sinks, subject-binding secrets, and endpoints. Five Relays expose only the
-named non-enumerating operations needed by the lab. NIA's Relay is reserved for
-the optional eSignet UserInfo profile; NIA Evidence reads its own extract.
+Six authorities run Registry Evidence with distinct providers, issuers, signing
+keys, JWKS, audit sinks, subject-binding secrets, and endpoints. Five Relays expose
+only the named non-enumerating operations needed by the lab. NIA reserves its
+Relay for the optional eSignet UserInfo profile and uses its own extract for
+Registry Evidence.
 
 ## Release prerequisite
 
@@ -64,8 +65,8 @@ Local entry points after startup are:
 - Static metadata: `http://127.0.0.1:4331`
 
 The front door strips `/evidence/{authority}` before forwarding, so one local
-port reaches all six gateways. Application code uses six authority base URLs and
-never assumes a national Evidence host.
+port reaches all six Registry Evidence services. Application code uses a separate
+base URL for each authority.
 
 ## Architecture
 
@@ -103,10 +104,10 @@ uv run python -m solmara_lab.publisher --root .. publish-extract \
 ```
 
 The live MoSD mutation is visible on the next Relay-backed Evidence request
-without a restart. A newly named SRO extract is not visible until only the SRO
-Evidence gateway is rebound and restarted. Invalid, stale, or overwritten extracts
-fail closed. Run lifecycle smoke in isolated volumes or restore the deterministic
-fixture state afterward.
+without a restart. To use a new SRO extract, rebind and restart only SRO's
+Registry Evidence service. Invalid, stale, or overwritten extracts fail closed.
+Run lifecycle smoke in isolated volumes or restore the deterministic fixture
+state afterward.
 
 ## Verification
 
@@ -131,11 +132,12 @@ Relay/Evidence authoring inputs are tracked.
 ## Repository map
 
 - `relays/` contains five authority-governed Relay V2 projects.
-- `evidence/cells/` contains six authority Evidence bundle templates and
-  runtime bindings, one per gateway.
+- `evidence/cells/` contains six Registry Evidence bundle templates and
+  runtime bindings, one per authority.
 - `generator/solmara_lab/publisher.py` publishes deterministic SQLite sources.
-- `scenarios/` and `scenario-runner/` route requirements to authority gateways,
-  verify multiple JWKS, and compose application outcomes.
+- `scenarios/` and `scenario-runner/` route requirements to each authority's
+  Registry Evidence service, verify multiple JWKS, and compose application
+  outcomes.
 - `portal/` and `home/` display safe authority, issuer, and source-type labels.
 - `metadata/` and `requests/registry-lab/` publish discovery and request
   examples for the reset.
