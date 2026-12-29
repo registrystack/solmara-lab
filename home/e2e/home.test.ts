@@ -164,11 +164,13 @@ test('problem-codes anchors resolve, including current Evidence authorization de
   await expect(page.locator('[id="malformed_request"]')).toBeVisible();
 });
 
-test('anatomy lists five Relay V2 projects and six authority Evidence gateways with config links', async ({ page }) => {
+test('anatomy lists five Relay V2 projects and six Registry Evidence services with config links', async ({ page }) => {
   await page.goto('/anatomy');
   await expect(page.locator('#relays .entity')).toHaveCount(5);
+  await expect(page.locator('#evidence h2')).toHaveText('Six Registry Evidence services');
   for (const id of ['cra-evidence', 'nia-evidence', 'sro-evidence', 'mosd-programme-evidence', 'sipf-evidence', 'nagdi-evidence']) {
     await expect(page.locator(`#${id}`)).toBeVisible();
+    await expect(page.locator(`#${id} a.config-link`)).toContainText('Registry Evidence');
   }
   await expect(page.locator('#cra-relay a.config-link')).toHaveAttribute('href', /github\.com.*relays\/cra/);
   await expect(page.locator('#cra-evidence a.config-link')).toHaveAttribute('href', /github\.com.*evidence\/cells\/cra/);
@@ -241,10 +243,10 @@ test('purpose lens: the live review reveals evidence and the wrong-purpose chall
   await page.goto('/');
 
   await expect(
-    page.locator('#proof .proof-grid > div').filter({ hasText: 'authority Evidence gateways' }).locator('strong')
+    page.locator('#proof .proof-grid > div').filter({ hasText: 'Registry Evidence services' }).locator('strong')
   ).toHaveText('6');
   await expect(
-    page.locator('#solmara-preview .country-facts > div').filter({ hasText: 'Evidence gateways' }).locator('dd')
+    page.locator('#solmara-preview .country-facts > div').filter({ hasText: 'Registry Evidence services' }).locator('dd')
   ).toHaveText('6');
 
   // The boundary challenge appears only after a successful live evidence run.
